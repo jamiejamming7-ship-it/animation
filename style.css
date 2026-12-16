@@ -1,0 +1,94 @@
+.car {
+    z-index: 2;
+    width: 200px;
+    height: 60px;
+    background-color: red;
+    border-radius: 20px 20px 10px 10px;
+    position: absolute;
+    animation: drive 4s ease-in-out forwards;
+    bottom: 97px;
+    left: -200px;
+}
+
+.car::before {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 35px;
+    background-color: red;
+    top: -30px;
+    left: 35px;
+    border-radius: 50px 50px 0 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+body::after {
+    z-index: 0;
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: #555;
+}
+
+body::before {
+    z-index: 1;
+    content: "";
+    position: absolute;
+    bottom: 38px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(
+        to right,
+        white 0px,
+        white 30px,
+        transparent 30px,
+        transparent 60px
+    );
+}
+
+.wheel {
+    width: 30px;
+    height: 30px;
+    background-color: black;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -17px;
+}
+
+.wheel:nth-child(1) {
+    left: 20px;
+}
+
+.wheel:nth-child(2) {
+    left: 145px;
+}
+
+.window {
+    width: 65px;
+    height: 25px;
+    background-color: lightblue;
+    border-radius: 8px;
+    position: absolute;
+    left: 65px;
+    top: 8px;
+}
+
+@keyframes drive {
+    from {
+        left: -200px;
+    }
+    to {
+        left: calc(100vw - 250px);
+    }
+}
+
